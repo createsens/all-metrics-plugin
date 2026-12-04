@@ -1,0 +1,13 @@
+interface:
+  display_name: "AllMetrics Meta Ads, Facebook, Instagram"
+  short_description: "Реклама Meta, Страницы Facebook и Instagram: чтение и управление"
+  default_prompt: "Покажи мои подключённые Meta-активы, прочитай статистику рекламного кабинета и выполни только явно запрошенное изменение с последующей проверкой состояния."
+dependencies:
+  tools:
+    - type: mcp
+      value: all_metrics
+      description: "AllMetrics Meta Graph/Marketing API: схема, чтение, Insights, запись"
+      transport: streamable_http
+      url: https://test.abeslab.by/hub/mcp
+policy:
+  allow_implicit_invocation: true

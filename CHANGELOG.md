@@ -1,3 +1,9 @@
+# 3.11.0 — 2026-12-04
+
+- Add `all-metrics-meta` skill and Codex agent manifest for Meta Ads, Facebook Pages and Instagram professional accounts: catalog, read, Insights (including async reports), direct writes with idempotency and PAUSED defaults, read-back verification.
+- Sync the public catalog with the server Meta release: 5 new tools (`meta_api_schema`, `meta_api_read`, `meta_insights`, `meta_api_write`, `meta_webhook_events`), 3 new sources (`meta_ads`, `facebook_pages`, `instagram`); baseline 101 tools / 19 sources.
+- Server version carrying these tools is not yet published: skill `min_server_version` 3.11.0 is a planned release number; capability is decided by the live `tools/list`. Installed-client acceptance NOT VERIFIED.
+
 # 3.10.0 — 2026-10-23
 
 GTM/Google tag use connection-authorized writes on server 3.10.1 without per-client grants or repeated confirmations. Direct call, requested publication, legacy compatibility and correct version read-back are documented. Localo is unchanged.

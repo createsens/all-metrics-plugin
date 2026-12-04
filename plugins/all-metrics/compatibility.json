@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "plugin": "all-metrics",
-  "plugin_version": "3.10.0",
-  "updated": "2026-10-23",
+  "plugin_version": "3.11.0",
+  "updated": "2026-12-04",
   "mcp": {
     "server": "all_metrics",
     "url": "https://test.abeslab.by/hub/mcp",
@@ -17,8 +17,8 @@
       "3.9.0"
     ],
     "baseline": {
-      "tool_count": 96,
-      "source_count": 16,
+      "tool_count": 101,
+      "source_count": 19,
       "website_check_count": 131
     }
   },
@@ -39,7 +39,10 @@
       "google_serp",
       "localo",
       "google_tag_manager",
-      "google_tag"
+      "google_tag",
+      "meta_ads",
+      "facebook_pages",
+      "instagram"
     ],
     "tools": [
       "list_businesses",
@@ -137,7 +140,12 @@
       "google_tag_manager_write",
       "google_tag_write",
       "tag_runtime_inspect",
-      "tag_scenario_test"
+      "tag_scenario_test",
+      "meta_api_schema",
+      "meta_api_read",
+      "meta_insights",
+      "meta_api_write",
+      "meta_webhook_events"
     ]
   },
   "detection": {
@@ -472,6 +480,33 @@
         "google_analytics"
       ],
       "degrade": "Без сервера 3.9.0, всех трёх новых Google Ads API-инструментов, выбранного direct-customer ресурса или действующих прав провайдера не выполнять запись; предложить только анализ. При outcome_unknown проверить состояние, не повторять мутацию."
+    },
+    "all-metrics-meta": {
+      "min_server_version": "3.11.0",
+      "required_tools": [
+        "get_current_user",
+        "list_sources",
+        "list_connections",
+        "list_resources",
+        "meta_api_schema",
+        "meta_api_read",
+        "meta_insights",
+        "meta_api_write"
+      ],
+      "optional_tools": [
+        "meta_webhook_events"
+      ],
+      "required_sources_any_of": [
+        "meta_ads",
+        "facebook_pages",
+        "instagram"
+      ],
+      "optional_sources": [
+        "google_ads",
+        "google_analytics",
+        "website"
+      ],
+      "degrade": "Без любого из четырёх Meta-инструментов, подключения Meta (Facebook Login или токен) или пригодного ресурса skill работает только как справочник каталога meta_api_schema и ничего не изменяет. При outcome_unknown состояние перечитывается, запрос не повторяется."
     }
   }
 }
