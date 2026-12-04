@@ -4,7 +4,7 @@
 
 | Что | Версия | Где зафиксирована |
 | --- | --- | --- |
-| Плагин All Metrics (этот репозиторий) | 3.10.0 | `plugins/all-metrics/.codex-plugin/plugin.json`, `plugins/all-metrics/.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `plugins/all-metrics/compatibility.json` |
+| Плагин All Metrics (этот репозиторий) | 3.11.0 | `plugins/all-metrics/.codex-plugin/plugin.json`, `plugins/all-metrics/.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `plugins/all-metrics/compatibility.json` |
 | Сервер All Metrics (MCP) | Определять через get_current_user | ответ MCP-сервера, `compatibility.json` → `mcp.verified_server_versions` |
 
 Версия плагина и версия сервера меняются независимо. Плагин — это версионированный интерфейс к возможностям сервера, а не его копия. Машиночитаемый контракт целиком лежит в [`plugins/all-metrics/compatibility.json`](plugins/all-metrics/compatibility.json), он же используется тестами и CI.
@@ -21,6 +21,7 @@
 | `all-metrics-wordstat` | 3.3.0 | базовые четыре + `yandex_wordstat` | `yandex_wordstat` | Нет доступа — не запускать; расходы и API-ограничения обозначаются явно |
 | `all-metrics-website-audit` | 3.1.0 | те же + `website` | `website` | Без Search Console и Вебмастера раздел индексации помечается неполным |
 | `all-metrics-google-ads-management` | 3.9.0 | базовый discovery + `google_ads_api_schema`, `google_ads_api_read`, `google_ads_write`, `google_ads_run_gaql` | `google_ads` | Если нет всех инструментов, пригодного ресурса или прав Google Ads, только анализ без изменений |
+| `all-metrics-meta` | 3.11.0 (планируемая) | базовый discovery + `meta_api_schema`, `meta_api_read`, `meta_insights`, `meta_api_write` | `meta_ads`, `facebook_pages`, `instagram` | Если нет всех инструментов или подключения Meta, только справочник каталога без изменений |
 | `all-metrics-ppc-audit` | 3.2.0 | те же + `list_setting_capabilities` | `google_ads`, `yandex_direct` | Неподключённая платформа получает статус `not_connected`, а не «проблем нет» |
 | `all-metrics-cross-source-report` | 3.2.0 | те же + весь общий слой запросов | `google_ads`, `yandex_direct`, `google_analytics`, `yandex_metrica` | Каждый недоступный источник попадает в таблицу покрытия со статусом и причиной |
 

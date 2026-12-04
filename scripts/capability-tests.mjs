@@ -28,6 +28,15 @@ const googleAds390 = {
   tools: [...tagLatest.tools, 'google_ads_api_schema', 'google_ads_api_read', 'google_ads_write'],
 };
 const tagDirectLatest = { ...googleAds390, server_version: '3.10.1' };
+const metaTools = ['meta_api_schema', 'meta_api_read', 'meta_insights', 'meta_api_write', 'meta_webhook_events'];
+const metaLatest = {
+  ...tagDirectLatest,
+  server_version: '3.11.0',
+  tools: [...tagDirectLatest.tools, ...metaTools],
+  sources: [...tagDirectLatest.sources, 'meta_ads', 'facebook_pages', 'instagram'],
+  connections: [...tagDirectLatest.connections, { source: 'meta_ads', status: 'connected' }],
+  resources: [...tagDirectLatest.resources, { source: 'meta_ads', queryable: true }],
+};
 const legacy = fixture('legacy-3.0.0');
 const empty = fixture('no-connections');
 const partial = fixture('partial-reauth');
@@ -70,7 +79,7 @@ assertEqual('partial: yandex_direct не подключён', sourceStatus(parti
 
 // --------------------------------------------------------- полный сервер
 
-for (const result of evaluateAll(compat, tagDirectLatest)) {
+for (const result of evaluateAll(compat, metaLatest)) {
   assert(`full: ${result.skill} готов`, result.status === 'ready', result.blockers.join('; '));
   assert(
     `full: ${result.skill} не имеет недостающих обязательных инструментов`,
@@ -128,7 +137,7 @@ assertEqual('legacy: keyword-planner работает на 3.0.0', legacyKp.stat
 
 // --------------------------------------------------------- нет подключений
 
-const emptyResults = evaluateAll(compat, { ...tagDirectLatest, connections: [], resources: [] });
+const emptyResults = evaluateAll(compat, { ...metaLatest, connections: [], resources: [] });
 for (const result of emptyResults) {
   if (result.skill === 'all-metrics-diagnostics') {
     assertEqual('empty: diagnostics остаётся доступным', result.status, 'ready');
@@ -197,7 +206,7 @@ const adsSkill = 'all-metrics-google-ads-management';
 const ads390 = evaluateSkill(compat, adsSkill, googleAds390);
 assertEqual('Ads 3.9.0: management готов', ads390.status, 'ready');
 assertEqual('Ads 3.9.0: все обязательные tools доступны', ads390.missing_required_tools.length, 0);
-assertEqual('Ads 3.9.0: 96 canonical tools', compat.canonical.tools.length, 96);
+assertEqual('Ads 3.9.0: 101 canonical tools (96 + 5 Meta)', compat.canonical.tools.length, 101);
 for (const tool of ['google_ads_api_schema', 'google_ads_api_read', 'google_ads_write']) {
   assert('Ads 3.9.0: canonical ' + tool, compat.canonical.tools.includes(tool));
 }
@@ -220,6 +229,22 @@ assert('Ads 3.9.0: read missing named', missingRead.missing_required_tools.inclu
 assertEqual(
   'Ads 3.9.0: disconnected blocked',
   evaluateSkill(compat, adsSkill, { ...tagDirectLatest, connections: [], resources: [] }).status,
+  'blocked',
+);
+
+// --------------------------------------------------------- Meta
+
+const metaSkill = 'all-metrics-meta';
+assertEqual('Meta: 19 canonical sources', compat.canonical.sources.length, 19);
+for (const tool of metaTools) assert('Meta: canonical ' + tool, compat.canonical.tools.includes(tool));
+assertEqual('Meta: полный сервер готов', evaluateSkill(compat, metaSkill, metaLatest).status, 'ready');
+assertEqual('Meta: сервер без Meta-инструментов blocked', evaluateSkill(compat, metaSkill, tagDirectLatest).status, 'blocked');
+const metaNoWrite = evaluateSkill(compat, metaSkill, { ...metaLatest, tools: metaLatest.tools.filter((t) => t !== 'meta_api_write') });
+assertEqual('Meta: без meta_api_write blocked', metaNoWrite.status, 'blocked');
+assert('Meta: отсутствие write названо', metaNoWrite.missing_required_tools.includes('meta_api_write'));
+assertEqual(
+  'Meta: без подключения blocked',
+  evaluateSkill(compat, metaSkill, { ...metaLatest, connections: tagDirectLatest.connections, resources: tagDirectLatest.resources }).status,
   'blocked',
 );
 

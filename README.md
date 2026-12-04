@@ -6,7 +6,7 @@ MCP-клиенты могут подключаться напрямую к се�
 
 | Что | Значение |
 | --- | --- |
-| Версия плагина | `3.10.0` |
+| Версия плагина | `3.11.0` |
 | Проверенная версия сервера All Metrics | `3.9.0` (get_current_user и google_ads_api_schema проверены в ChatGPT 18.10.2026) |
 | Минимальная версия сервера | `3.0.0` |
 | MCP | `https://test.abeslab.by/hub/mcp`, streamable HTTP, OAuth 2.1 + PKCE, scope `mcp:use` |
@@ -198,3 +198,7 @@ remote custom connector и Reconnect. Для Claude Code — установле�
 HTML 404 discovery, OAuth-ошибка и повреждённый локальный JSON — разные причины.
 Не меняйте транспорт Streamable HTTP на stdio/SSE только по тексту этой ошибки.
 Наличие инструкции подключения не означает выполненную приёмку клиента.
+
+## Meta Ads, Facebook Pages и Instagram (сервер с Meta-инструментами)
+
+Skill `all-metrics-meta` требует `meta_api_schema`, `meta_api_read`, `meta_insights`, `meta_api_write` и подключения Meta (Facebook Login для людей с ролью в приложении либо собственный токен). Изменения только по явному запросу; новые рекламные объекты создаются в PAUSED; `outcome_unknown` не повторяется. Личные аккаунты Instagram не поддерживаются. Реальная проверка в установленных клиентах NOT VERIFIED, пока сервер с этими инструментами не выложен.
